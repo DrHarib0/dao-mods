@@ -9,7 +9,7 @@
 # entry), and last the mod page's text from <mod>/nexus/ (nexus-page.yml).
 #
 # What differs between the mods (built folder, zip name, Nexus file name, files the check
-# wants) is in <mod>/release.env.
+# wants) is in <mod>/nexus/release.env.
 #
 # Nothing is built here: the tables need the game's files and the scripts BioWare's toolset,
 # neither of which a runner has. Before releasing, locally:
@@ -69,7 +69,7 @@ jobs:
         id: settings
         env:
           MOD: ${{ inputs.mod }}
-        run: grep -E '^[A-Z_]+=' "$MOD/release.env" >> "$GITHUB_OUTPUT"
+        run: grep -E '^[A-Z_]+=' "$MOD/nexus/release.env" >> "$GITHUB_OUTPUT"
       - name: Determine the version
         id: version
         env:

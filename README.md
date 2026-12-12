@@ -18,4 +18,4 @@ Shared by all mods:
 - `scripts/changelog.py --mod <folder>` writes release notes from the conventional commits
   that touch a mod's folder.
 - `.github/workflows/release.yml` releases one mod (input `mod`) on GitHub and Nexus;
-  `<mod>/release.env` holds what differs between the mods. Tags are `<folder>/v<version>`.
+  `<mod>/nexus/release.env` holds what differs between the mods. Tags are `<folder>/v<version>`.
