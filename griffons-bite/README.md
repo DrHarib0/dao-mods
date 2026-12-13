@@ -10,6 +10,10 @@ The weapon was inspired by A Kis Herceg's awesome
 [his channel](https://www.youtube.com/@AKisHerceg), he has other off-the-beaten-path build
 ideas that are a fun new way to play.
 
+![Griffon's Bite equipped, with its tooltip](nexus/images/griffons-bite.png)
+
+![The two-handed assassin's Character Record: Cunning 93, Strength 13](nexus/images/2h-assassin.png)
+
 ## What it changes
 
 | | Griffon's Beak (game) | Griffon's Bite |
