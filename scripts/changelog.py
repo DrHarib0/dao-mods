@@ -6,8 +6,8 @@ the git command line only.
 
 The repository holds several mods, one folder each. Every command is about one of them,
 --mod <folder>: its release tags are "<folder>/v1.2.3", and its changes are the commits that
-touch its folder. The tags of the time when aw-dw-passives was alone in the repository,
-"v0.2.3", count as its own.
+touch its folder. aw-dw-passives also owns the commits from before its folder existed, when
+it had the repository to itself.
 
     python scripts/changelog.py --mod <folder> next-version          the version after the last tag
     python scripts/changelog.py --mod <folder> notes 1.1.0           changes since the last tag, as 1.1.0
@@ -42,7 +42,7 @@ GROUPS = [
 
 _SUBJECT = re.compile(r"^(?P<type>\w+)(?:\((?P<scope>[^)]*)\))?(?P<bang>!)?: (?P<message>.+)$")
 _VERSION = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
-LEGACY_MOD = "aw-dw-passives"  # the mod whose tags have no folder in front: v0.2.3
+LEGACY_MOD = "aw-dw-passives"  # the mod that had the repository to itself before it had a folder
 
 
 @dataclass
@@ -73,8 +73,6 @@ def tag_version(tag: str) -> tuple[int, int, int]:
 def tags(mod: str) -> list[str]:
     """The mod's release tags, oldest first."""
     found = git("tag", "--list", f"{mod}/v*").split()
-    if mod == LEGACY_MOD:
-        found += git("tag", "--list", "v*").split()
     found = [t for t in found if _VERSION.fullmatch(t.rsplit("/", 1)[-1])]
     return sorted(found, key=tag_version)
 
